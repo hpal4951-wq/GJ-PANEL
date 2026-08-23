@@ -158,4 +158,50 @@ export default function Users() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
             <select value={form.role} onChange={e => setForm({...form, role: e.target.value})} className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                <option value="student">Student</option>
+                <option value="intern">Intern</option>
+                <option value="developer">Developer</option>
+                <option value="admin">Admin</option>
+                <option value="client">Client</option>
+              </select>
+            </div>
+          <div className="flex gap-3 pt-2">
+            <button type="button" onClick={() => setModalOpen(false)} className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm font-medium">Cancel</button>
+            <button type="submit" className="flex-1 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 text-sm font-medium">Create</button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal isOpen={viewModal} onClose={() => setViewModal(false)} title="User Details">
+        {selectedUser && (
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 pb-3 border-b">
+              <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                <span className="text-primary-700 text-lg font-medium">{selectedUser.firstName?.[0]}{selectedUser.lastName?.[0]}</span>
+              </div>
+              <div>
+                <p className="font-medium text-gray-900">{selectedUser.firstName} {selectedUser.lastName}</p>
+                <p className="text-sm text-gray-500">{selectedUser.email}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div><p className="text-gray-500">Role</p><p className="font-medium capitalize">{selectedUser.role}</p></div>
+              <div><p className="text-gray-500">Phone</p><p className="font-medium">{selectedUser.phone || '—'}</p></div>
+              <div><p className="text-gray-500">Status</p><p className="font-medium">{selectedUser.isActive && !selectedUser.isBlocked ? 'Active' : selectedUser.isBlocked ? 'Blocked' : 'Inactive'}</p></div>
+              <div><p className="text-gray-500">Joined</p><p className="font-medium">{new Date(selectedUser.createdAt).toLocaleDateString()}</p></div>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal isOpen={!!confirmDelete} onClose={() => setConfirmDelete(null)} title="Delete User">
+        <p className="text-gray-600 mb-4">Are you sure you want to delete <strong>{confirmDelete?.firstName} {confirmDelete?.lastName}</strong>?</p>
+        <div className="flex gap-3">
+          <button onClick={() => setConfirmDelete(null)} className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm">Cancel</button>
+          <button onClick={() => handleDelete(confirmDelete?._id)} className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium">Delete</button>
+        </div>
+      </Modal>
+    </div>
+  );
+}
       

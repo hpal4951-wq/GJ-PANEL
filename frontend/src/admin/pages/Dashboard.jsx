@@ -175,4 +175,41 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Users */}
         <div className="bg-white rounded-xl border border-gray-200 p-5">
-          <h3 className="text-lg font-se
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Users</h3>
+          <div className="space-y-3">
+            {recentUsers.map((user, i) => (
+              <div key={i} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                    <span className="text-primary-700 text-xs font-medium">{user.firstName?.[0]}{user.lastName?.[0]}</span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">{user.firstName} {user.lastName}</p>
+                    <p className="text-xs text-gray-500">{user.email}</p>
+                  </div>
+                </div>
+                <span className="text-xs text-gray-400">{new Date(user.createdAt).toLocaleDateString()}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Activities */}
+        <div className="bg-white rounded-xl border border-gray-200 p-5">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activities</h3>
+          <div className="space-y-3">
+            {recentActivities.map((act, i) => (
+              <div key={i} className="flex items-center gap-3 py-2 border-b border-gray-100 last:border-0">
+                <div className="w-2 h-2 rounded-full bg-primary-500"></div>
+                <div>
+                  <p className="text-sm text-gray-900">{act.description || act.action}</p>
+                  <p className="text-xs text-gray-500">{new Date(act.createdAt).toLocaleDateString()}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

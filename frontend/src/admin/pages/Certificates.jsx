@@ -68,4 +68,12 @@ export default function Certificates() {
       </Modal>
       <Modal isOpen={!!confirmRevoke} onClose={() => setConfirmRevoke(null)} title="Revoke Certificate">
         <p className="text-gray-600 mb-4">Are you sure you want to revoke certificate <strong>{confirmRevoke?.certificateId}</strong>?</p>
-        <div className="flex gap-3"><button onClick={() => setConfirmRevoke(null)} className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm">Cancel</button><button onClick={() => handleRevoke(confirmRevoke?._id)} className="flex-1 px-4 py-2 bg-orange-600 te
+        <div className="flex gap-3"><button onClick={() => setConfirmRevoke(null)} className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm">Cancel</button><button onClick={() => handleRevoke(confirmRevoke?._id)} className="flex-1 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium">Revoke</button></div>
+      </Modal>
+      <Modal isOpen={!!confirmDelete} onClose={() => setConfirmDelete(null)} title="Delete Certificate">
+        <p className="text-gray-600 mb-4">Are you sure you want to delete certificate <strong>{confirmDelete?.certificateId}</strong>?</p>
+        <div className="flex gap-3"><button onClick={() => setConfirmDelete(null)} className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm">Cancel</button><button onClick={() => handleDelete(confirmDelete?._id)} className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium">Delete</button></div>
+      </Modal>
+    </div>
+  );
+}

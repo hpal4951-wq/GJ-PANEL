@@ -8,6 +8,12 @@ const sequelize = new Sequelize(
     host: process.env.PG_HOST,
     port: process.env.PG_PORT,
     dialect: 'postgres',
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false,
+      },
+    },
     logging: process.env.NODE_ENV === 'development' ? console.log : false,
     pool: {
       max: 10,
